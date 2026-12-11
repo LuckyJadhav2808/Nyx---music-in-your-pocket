@@ -26,29 +26,57 @@ export function Onboarding() {
   return (
     <AnimatePresence>
       {show && (
-        <motion.div className="fixed inset-0 z-[95] flex flex-col bg-bg px-7 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} role="dialog" aria-label="Welcome">
-          <div className="flex items-center justify-between">
-            <span className="script text-4xl">Nyx</span>
-            <button onClick={done} className="press h-11 px-3 text-sm font-semibold text-muted">Skip</button>
+        <motion.div
+          className="fixed inset-0 z-[95] flex flex-col overflow-y-auto bg-bg px-7 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: "easeOut" }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Welcome"
+        >
+          <div className="flex shrink-0 items-center justify-between">
+            <span className="script text-[32px] leading-none text-accent">Nyx</span>
+            <button type="button" onClick={done} className="press h-11 px-3 text-sm font-semibold text-muted">Skip</button>
           </div>
-          <div className="mx-auto flex max-w-sm flex-1 flex-col items-center justify-center text-center">
-            <AnimatePresence mode="wait">
-              <motion.div key={i} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ type: "spring", stiffness: 300, damping: 30 }} className="flex flex-col items-center">
-                <div className="scale-125"><EmptyArt kind={s.kind} /></div>
-                <p className="eyebrow mt-10">{s.eyebrow}</p>
-                <h1 className="mt-2 text-[32px] font-extrabold leading-tight tracking-tight">{s.title}</h1>
-                <p className="mt-3 text-[16px] text-muted">{s.text}</p>
+          <div className="mx-auto flex w-full max-w-sm flex-1 flex-col items-center justify-center py-6 text-center">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -24 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="flex w-full flex-col items-center"
+              >
+                <div className="grid h-[164px] w-full place-items-center">
+                  <div className="scale-115"><EmptyArt kind={s.kind} /></div>
+                </div>
+                <div className="mt-6 min-h-[156px]">
+                  <p className="eyebrow">{s.eyebrow}</p>
+                  <h1 className="mt-2 text-[30px] font-extrabold leading-tight tracking-tight">{s.title}</h1>
+                  <p className="mt-3 text-[15px] leading-relaxed text-muted">{s.text}</p>
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="mx-auto w-full max-w-sm">
+          <div className="mx-auto w-full max-w-sm shrink-0 pt-2">
             <div className="mb-5 flex justify-center gap-2">
-              {SLIDES.map((_, k) => <span key={k} className={`h-2 rounded-full transition-all ${k === i ? "w-6 bg-accent" : "w-2 bg-line"}`} />)}
+              {SLIDES.map((_, k) => (
+                <button
+                  key={k}
+                  type="button"
+                  aria-label={`Slide ${k + 1}`}
+                  onClick={() => setI(k)}
+                  className={`h-2 rounded-full transition-[width,background-color] duration-200 ${k === i ? "w-6 bg-accent" : "w-2 bg-line"}`}
+                />
+              ))}
             </div>
             {last && (installEvent?.prompt || isIOS()) && (
-              <button onClick={() => (installEvent?.prompt ? void installEvent.prompt() : useUI.getState().set({ iosInstallOpen: true }))} className="press mb-3 h-14 w-full rounded-full bg-surface text-[15px] font-bold shadow-soft">Install Nyx</button>
+              <button type="button" onClick={() => (installEvent?.prompt ? void installEvent.prompt() : useUI.getState().set({ iosInstallOpen: true }))} className="press mb-3 h-14 w-full rounded-full bg-surface2 text-[15px] font-bold ring-1 ring-line">Install Nyx</button>
             )}
-            <button onClick={() => (last ? done() : setI(i + 1))} className="press h-14 w-full rounded-full bg-accent text-[15px] font-bold text-accentfg shadow-soft">{last ? "Start listening" : "Continue"}</button>
+            <button type="button" onClick={() => (last ? done() : setI(i + 1))} className="press h-14 w-full rounded-full bg-accent text-[15px] font-bold text-accentfg shadow-soft">{last ? "Start listening" : "Continue"}</button>
           </div>
         </motion.div>
       )}
