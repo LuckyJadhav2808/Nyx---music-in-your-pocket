@@ -42,9 +42,9 @@ export function MiniPlayer() {
         >
           <div className="glass relative mx-auto flex max-w-3xl items-center gap-3 rounded-[26px] p-2 pb-3 shadow-big ring-1 ring-line">
             <button className="flex min-w-0 flex-1 items-center gap-3 text-left" onClick={() => open()} aria-label="Open now playing">
-              <motion.div layoutId="np-art" className="h-12 w-12 shrink-0 overflow-hidden rounded-[14px] shadow-soft">
+              <div className="h-12 w-12 shrink-0 overflow-hidden rounded-[14px] shadow-soft">
                 <TrackArt track={track} className="h-full w-full" eager />
-              </motion.div>
+              </div>
               <div className="min-w-0">
                 <p className="truncate text-[15px] font-bold leading-tight">{track.title}</p>
                 <p className="truncate text-[13px] text-muted">{label}</p>

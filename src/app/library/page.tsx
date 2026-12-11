@@ -19,11 +19,11 @@ const SORTS: { k: Sort; l: string }[] = [
   { k: "size", l: "Most songs" },
 ];
 
-function Tile({ id, name, count, list, pinned, i }: { id: string; name: string; count: number; list: boolean; pinned?: boolean; i: number }) {
+function Tile({ id, name, count, list, pinned }: { id: string; name: string; count: number; list: boolean; pinned?: boolean }) {
   const router = useRouter();
   const lp = useLongPress(() => openPlaylistMenu(id));
   return (
-    <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: Math.min(i, 14) * 0.02 }} className={list ? "" : "group"}>
+    <div className={list ? "" : "group"}>
       <button
         {...lp.bind}
         onClick={() => !lp.wasLong() && router.push(`/playlist/${id}`)}
@@ -47,7 +47,7 @@ function Tile({ id, name, count, list, pinned, i }: { id: string; name: string; 
           </span>
         )}
       </button>
-    </motion.div>
+    </div>
   );
 }
 
@@ -115,8 +115,8 @@ export default function LibraryPage() {
         </EmptyState>
       ) : (
         <div className={cn("mt-4", list ? "space-y-1" : "grid grid-cols-3 gap-1.5 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-5")}>
-          {items.map((p, i) => (
-            <Tile key={p.id} id={p.id} name={p.name} count={p.count} pinned={p.pinned} list={list} i={i} />
+          {items.map((p) => (
+            <Tile key={p.id} id={p.id} name={p.name} count={p.count} pinned={p.pinned} list={list} />
           ))}
           {seg === "playlists" && !list && (
             <button onClick={newPlaylist} aria-label="New playlist" className="press grid aspect-square place-items-center rounded-[12px] border-2 border-dashed border-line text-muted">

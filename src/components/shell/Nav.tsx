@@ -127,7 +127,7 @@ export function TopBar() {
     });
 
   return (
-    <header className={cn("safe-top sticky top-0 z-30 bg-bg/85 backdrop-blur-md lg:static lg:bg-transparent lg:backdrop-blur-none", path === "/library" && "hidden lg:block")}>
+    <header className={cn("safe-top sticky top-0 z-30 bg-bg/95 lg:static lg:bg-transparent", path === "/library" && "hidden lg:block")}>
       <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-5 lg:h-16 lg:px-8">
         {detail ? (
           <button aria-label="Back" onClick={() => (history.length > 1 ? router.back() : router.push("/"))} className="press grid h-9 w-9 place-items-center rounded-full bg-surface2 text-ink">

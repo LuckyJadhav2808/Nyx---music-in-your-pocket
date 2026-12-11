@@ -26,7 +26,7 @@ const Tile = memo(function Tile({ track, n, context, selectMode, selected, onSel
   const playing = usePlayer((s) => s.status === "playing");
   const lp = useLongPress(() => !selectMode && openTrackMenu(track, { context, onRemove }));
   return (
-    <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(n, 12) * 0.025 }} className="cv-auto">
+    <div className="cv-auto">
       <button
         {...lp.bind}
         onClick={() => {
@@ -49,7 +49,7 @@ const Tile = memo(function Tile({ track, n, context, selectMode, selected, onSel
       </button>
       <p className="mt-1.5 truncate px-1 text-[13px] font-semibold">{track.title}</p>
       <p className="truncate px-1 text-xs text-muted">{track.artist}</p>
-    </motion.div>
+    </div>
   );
 });
 

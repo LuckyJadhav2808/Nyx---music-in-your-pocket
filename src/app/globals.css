@@ -15,7 +15,7 @@
   --line: rgba(17, 19, 28, 0.07);
   --shadow: 0 8px 24px -10px rgba(17, 24, 68, 0.12), 0 2px 6px -1px rgba(17, 24, 68, 0.05);
   --shadow-lg: 0 20px 44px -16px rgba(17, 24, 68, 0.24);
-  --blur: 20px;
+  --blur: 10px;
   --nav-h: 88px;
   --halo-a: #26348b;
   --halo-b: #6d78d8;
@@ -38,9 +38,9 @@
   --halo-b: #9fa6ff;
 }
 html[data-blur="off"] { --blur: 0px; }
-html[data-blur="low"] { --blur: 8px; }
-html[data-blur="medium"] { --blur: 18px; }
-html[data-blur="high"] { --blur: 32px; }
+html[data-blur="low"] { --blur: 5px; }
+html[data-blur="medium"] { --blur: 10px; }
+html[data-blur="high"] { --blur: 16px; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -96,11 +96,11 @@ body::before {
 }
 .glass {
   background: var(--frost);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(1.4);
-  backdrop-filter: blur(var(--blur)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--blur));
+  backdrop-filter: blur(var(--blur));
 }
 .card { background: var(--surface); box-shadow: var(--shadow); border-radius: 26px; }
-.press { transition: transform 0.18s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.press { transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
 .press:active { transform: scale(0.94); }
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }

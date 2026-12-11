@@ -72,10 +72,10 @@ export function NowPlaying() {
           role="dialog"
           aria-label="Now playing"
           className="fixed inset-0 z-[60] overflow-hidden bg-bg"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, y: 80 }}
-          transition={{ duration: reduce ? 0 : 0.28 }}
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 40 }}
+          transition={{ duration: reduce ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
           drag="y"
           dragControls={controls}
           dragListener={false}
@@ -119,7 +119,7 @@ export function NowPlaying() {
             {tab === "player" && (
               <div className="flex min-h-0 flex-1 flex-col justify-between overflow-y-auto pt-5">
                 <div className="mx-auto w-[min(72vw,340px,38dvh)] shrink-0 touch-none" onPointerDown={(e) => controls.start(e)}>
-                  <motion.div layoutId="np-art" className="aspect-square overflow-hidden rounded-[34px]" style={{ boxShadow: `0 34px 70px -22px ${pal?.primary ?? "#2a2e86"}bb` }} animate={{ scale: playing ? 1 : 0.93 }} transition={{ type: "spring", stiffness: 260, damping: 24 }}>
+                  <motion.div className="aspect-square overflow-hidden rounded-[34px] will-change-transform" style={{ boxShadow: `0 26px 54px -20px ${pal?.primary ?? "#2a2e86"}aa` }} animate={{ scale: playing ? 1 : 0.94 }} transition={{ duration: 0.2, ease: "easeOut" }}>
                     <TrackArt track={track} lg className="h-full w-full" eager />
                   </motion.div>
                 </div>
