@@ -51,6 +51,8 @@ class PlayerEngine {
   private lastSession = 0;
   private iOS = false;
   private lastQueueSig = "";
+  private userPaused = false;
+  private hiddenAt = 0;
 
   get isIOS() {
     return this.iOS;
@@ -66,7 +68,7 @@ class PlayerEngine {
     const host = document.createElement("div");
     host.id = "nyx-yt-host";
     host.setAttribute("aria-hidden", "true");
-    host.style.cssText = "position:fixed;bottom:0;left:0;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden;z-index:-1";
+    host.style.cssText = "position:fixed;bottom:0;left:0;width:200px;height:200px;opacity:0.01;pointer-events:none;overflow:hidden;z-index:-1";
     document.body.appendChild(host);
     this.host = host;
     const h = {
@@ -86,7 +88,11 @@ class PlayerEngine {
     document.addEventListener("pointerdown", unlock, { capture: true, once: true });
     document.addEventListener("keydown", unlock, { capture: true, once: true });
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) this.resync();
+      if (document.hidden) {
+        this.hiddenAt = Date.now();
+      } else {
+        this.resync();
+      }
     });
     window.addEventListener("pagehide", () => void this.persistSession(true));
     this.poll = setInterval(() => this.tick(), 250);
@@ -346,6 +352,13 @@ class PlayerEngine {
       }
       case YT_STATE.PAUSED: {
         clearTimeout(this.stallTimer);
+        if (document.hidden && !this.userPaused && (st === "playing" || st === "buffering") && !this.fading && Date.now() - this.hiddenAt < 5000) {
+          deck.play();
+          setTimeout(() => {
+            if (document.hidden && !this.userPaused && S().status === "playing") this.deck()?.play();
+          }, 350);
+          break;
+        }
         if ((st === "playing" || st === "buffering") && !this.fading) set({ status: "paused" });
         break;
       }
@@ -593,6 +606,7 @@ class PlayerEngine {
   }
 
   async pause() {
+    this.userPaused = true;
     const d = this.deck();
     if (!d) return;
     clearTimeout(this.stallTimer);
@@ -610,6 +624,7 @@ class PlayerEngine {
   resume() {
     const t = currentTrack(S());
     if (!t) return;
+    this.userPaused = false;
     this.unlocked = true;
     set({ blocked: false });
     const d = this.deck();
